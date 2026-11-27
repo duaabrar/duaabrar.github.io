@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dua Zaineb · Software Developer</title>
+<meta name="description" content="Dua Zaineb, software developer in Lahore building full-stack web apps and AI-powered products with Next.js, React and Node.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4FF; --surface:#FFFFFF; --ink:#14163D; --muted:#5A5F8A; --line:#DCE0F7;
+  --cobalt:#2B3BFF; --violet:#7B5CFF; --pink:#F0418C; --soft:#E4E7FF; --pink-soft:#FFE3EF;
+  --grad:linear-gradient(100deg,#2B3BFF 0%,#7B5CFF 50%,#F0418C 100%);
+  --shadow:0 18px 40px -24px rgba(43,59,255,.35);
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1130; --surface:#181B45; --ink:#ECEEFF; --muted:#A9AEDB; --line:#2C3070;
+    --cobalt:#8F99FF; --violet:#A894FF; --pink:#FF79B4; --soft:#262A6B; --pink-soft:#3A2250;
+    --grad:linear-gradient(100deg,#8F99FF 0%,#B58CFF 50%,#FF79B4 100%);
+    --shadow:0 18px 40px -24px rgba(0,0,0,.6); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1130; --surface:#181B45; --ink:#ECEEFF; --muted:#A9AEDB; --line:#2C3070;
+  --cobalt:#8F99FF; --violet:#A894FF; --pink:#FF79B4; --soft:#262A6B; --pink-soft:#3A2250;
+  --grad:linear-gradient(100deg,#8F99FF 0%,#B58CFF 50%,#FF79B4 100%);
+  --shadow:0 18px 40px -24px rgba(0,0,0,.6); color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth; scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:1.0625rem; line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(12px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink); outline-offset:3px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding-left:clamp(20px,5vw,48px); padding-right:clamp(20px,5vw,48px)}
+
+/* nav */
+header{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid transparent; transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--line)}
+nav{display:flex; align-items:center; justify-content:space-between; height:68px}
+.mark{display:inline-grid; place-items:center; width:40px; height:40px; border-radius:12px; background:var(--grad); color:#fff; font-family:var(--display); font-weight:800; font-size:1.1rem; text-decoration:none; letter-spacing:-.02em}
+nav ul{display:flex; gap:clamp(10px,3vw,30px); list-style:none; margin:0; padding:0; align-items:center}
+nav ul a{text-decoration:none; font-weight:500; color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+.nav-cta{background:var(--ink); color:var(--bg)!important; padding:9px 18px; border-radius:999px; font-weight:600!important}
+.theme{background:var(--surface); border:1px solid var(--line); color:var(--ink); width:38px; height:38px; border-radius:50%; cursor:pointer; font-size:1.1rem; line-height:1}
+@media (max-width:680px){ nav ul li.hide-sm{display:none} }
+
+/* hero */
+.hero{position:relative; isolation:isolate}
+.blob{position:absolute; border-radius:50%; filter:blur(70px); opacity:.55; z-index:-1; pointer-events:none}
+.blob.a{width:420px; height:420px; background:#9AA4FF; top:-80px; right:-60px}
+.blob.b{width:340px; height:340px; background:#FFB3D3; top:220px; right:280px; opacity:.45}
+:root[data-theme="dark"] .blob{opacity:.22}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .blob{opacity:.22} }
+.hero-in{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr); gap:clamp(32px,5vw,64px); align-items:center; padding-top:clamp(48px,8vw,100px); padding-bottom:clamp(56px,8vw,96px)}
+.status{display:inline-flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--line); padding:8px 16px 8px 12px; border-radius:999px; font-weight:500; font-size:.95rem; box-shadow:var(--shadow)}
+.dot{width:10px; height:10px; border-radius:50%; background:#1DB954; box-shadow:0 0 0 0 rgba(29,185,84,.5); animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(29,185,84,0)}100%{box-shadow:0 0 0 0 rgba(29,185,84,0)}}
+h1{font-family:var(--display); font-weight:800; font-size:clamp(4rem,11vw,8.6rem); line-height:.88; letter-spacing:-.045em; margin:26px 0 .32em}
+h1 .first{display:block}
+h1 .last{position:relative; display:inline-block; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+h1 svg{position:absolute; left:-2%; bottom:-.26em; width:104%; height:.32em; overflow:visible}
+h1 svg path{fill:none; stroke:var(--pink); stroke-width:9; stroke-linecap:round; stroke-dasharray:1200; stroke-dashoffset:1200; animation:draw 1.3s .4s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.lede{font-size:clamp(1.12rem,1.9vw,1.32rem); line-height:1.55; color:var(--muted); max-width:38ch; margin:0 0 28px}
+.lede strong{color:var(--ink); font-weight:600}
+.actions{display:flex; flex-wrap:wrap; gap:12px}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:999px; font-weight:600; text-decoration:none; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); transition:transform .15s ease, border-color .15s ease}
+.btn:hover{transform:translateY(-2px); border-color:var(--cobalt)}
+.btn.primary{background:var(--grad); color:#fff; border-color:transparent; box-shadow:0 12px 28px -12px rgba(123,92,255,.7)}
+.btn svg{width:18px; height:18px; fill:currentColor}
+
+.profile{background:var(--surface); border:1px solid var(--line); border-radius:26px; padding:30px 26px 26px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+.profile::before{content:""; position:absolute; inset:0 0 auto; height:6px; background:var(--grad)}
+.avatar{width:72px; height:72px; border-radius:22px; background:var(--grad); color:#fff; display:grid; place-items:center; font-family:var(--display); font-weight:800; font-size:1.7rem; margin-bottom:14px}
+.profile h2{font-family:var(--display); font-size:1.35rem; margin:0; letter-spacing:-.01em}
+.profile .role{color:var(--muted); margin:2px 0 16px}
+.facts{list-style:none; margin:0; padding:0}
+.facts li{display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line); font-size:.96rem}
+.facts i{font-style:normal; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:var(--soft); flex:none}
+@media (max-width:860px){ .hero-in{grid-template-columns:1fr} .profile{max-width:440px} }
+
+/* sections */
+section{padding:clamp(64px,9vw,108px) 0}
+.sec-head{display:flex; justify-content:space-between; align-items:end; gap:20px; flex-wrap:wrap; margin-bottom:clamp(28px,5vw,48px)}
+h2.title{font-family:var(--display); font-weight:800; font-size:clamp(2.3rem,5vw,3.6rem); line-height:1; letter-spacing:-.035em; margin:0}
+h2.title::after{content:""; display:block; width:56px; height:6px; border-radius:6px; background:var(--grad); margin-top:16px}
+.sec-head p{margin:0; color:var(--muted); max-width:40ch}
+h3{font-family:var(--display); font-weight:600; font-size:1.4rem; line-height:1.2; letter-spacing:-.01em; margin:0}
+
+/* experience */
+.timeline{list-style:none; margin:0; padding:0; position:relative}
+.timeline::before{content:""; position:absolute; left:calc(190px + 8px); top:14px; bottom:14px; width:2px; background:linear-gradient(var(--pink),var(--violet) 40%, var(--line))}
+.job{display:grid; grid-template-columns:190px 18px minmax(0,1fr); gap:0 28px; padding-bottom:24px}
+.job:last-child{padding-bottom:0}
+.when{color:var(--muted); font-weight:600; padding-top:24px; font-size:.97rem}
+.pin{width:18px; height:18px; border-radius:50%; background:var(--bg); border:3px solid var(--violet); margin-top:28px; position:relative; z-index:1}
+.job.now .pin{background:var(--pink); border-color:var(--pink); box-shadow:0 0 0 7px color-mix(in srgb, var(--pink) 20%, transparent)}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:22px 26px; transition:transform .2s ease, box-shadow .2s ease}
+.job .card:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+.job.now .card{border-color:color-mix(in srgb, var(--pink) 45%, var(--line))}
+.co{color:var(--cobalt); font-weight:600; margin-top:4px}
+.badge{display:inline-block; font-family:var(--body); font-size:.78rem; font-weight:700; color:#fff; background:var(--pink); padding:3px 10px; border-radius:999px; margin-left:10px; vertical-align:middle}
+.job ul.pts{margin:12px 0 0; padding-left:1.1em; max-width:68ch}
+.job ul.pts li{margin:6px 0}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; padding:0; list-style:none}
+.chips li{font-size:.83rem; font-weight:600; padding:4px 12px; border-radius:999px; background:var(--soft); color:var(--cobalt)}
+@media (max-width:760px){
+  .timeline::before{left:8px}
+  .job{grid-template-columns:18px minmax(0,1fr); gap:0 18px}
+  .when{grid-column:2; grid-row:1; padding:0 0 8px}
+  .pin{grid-column:1; grid-row:1 / span 2; margin-top:4px}
+  .job .card{grid-column:2}
+}
+
+/* projects */
+.ai-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
+.proj{display:flex; flex-direction:column; gap:12px; background:var(--surface); border:1px solid var(--line); border-radius:24px; padding:clamp(24px,3.2vw,34px); transition:transform .2s ease, box-shadow .2s ease, border-color .2s}
+.proj:hover{transform:translateY(-4px); box-shadow:var(--shadow); border-color:color-mix(in srgb, var(--violet) 40%, var(--line))}
+.icon{width:52px; height:52px; border-radius:16px; display:grid; place-items:center; font-size:1.5rem; background:var(--soft)}
+.icon.p{background:var(--pink-soft)}
+.proj .kind{font-size:.88rem; font-weight:600; color:var(--pink)}
+.proj p{color:var(--muted); margin:0; flex:1}
+.proj.lead{grid-column:1 / -1; background:var(--grad); color:#fff; border:none; display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 24px; align-items:start}
+.proj.lead .icon{background:rgba(255,255,255,.2); grid-row:span 4}
+.proj.lead .kind{color:#FFE0EE}
+.proj.lead p{color:rgba(255,255,255,.88); max-width:62ch}
+.proj.lead .chips li{background:rgba(255,255,255,.18); color:#fff}
+.result{display:inline-flex; align-items:center; gap:8px; font-weight:700; background:rgba(255,255,255,.18); padding:6px 14px; border-radius:999px; width:fit-content; margin-top:4px}
+.proj .chips{margin-top:4px}
+.proj .links{margin-top:6px}
+@media (max-width:720px){ .ai-grid{grid-template-columns:1fr} .proj.lead{grid-template-columns:1fr} .proj.lead .icon{grid-row:auto} }
+
+.sub{display:flex; align-items:center; gap:12px; font-family:var(--display); font-weight:600; font-size:1.55rem; margin:clamp(48px,7vw,72px) 0 18px; letter-spacing:-.02em}
+.builds{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
+.build{display:flex; flex-direction:column; justify-content:space-between; gap:18px; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:26px 28px; position:relative; overflow:hidden; transition:transform .2s ease, box-shadow .2s ease}
+.build::after{content:""; position:absolute; right:-40px; top:-40px; width:120px; height:120px; border-radius:50%; background:var(--grad); opacity:.12}
+.build:hover{transform:translateY(-3px); box-shadow:var(--shadow)}
+.build p{color:var(--muted); margin:8px 0 0}
+.links{display:flex; gap:10px; flex-wrap:wrap}
+.links a{font-weight:600; font-size:.95rem; text-decoration:none; padding:9px 18px; border-radius:999px; background:var(--ink); color:var(--bg)}
+.links a.ghost{background:transparent; border:1.5px solid var(--line); color:var(--ink)}
+.links a:hover{text-decoration:underline}
+.proj.lead .links a{background:#fff; color:#14163D}
+@media (max-width:720px){ .builds{grid-template-columns:1fr} }
+
+/* skills */
+.skills{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px}
+.skill{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:24px 26px}
+.skill h3{display:flex; align-items:center; gap:12px; font-size:1.15rem; margin-bottom:14px}
+.skill h3 i{font-style:normal; width:38px; height:38px; border-radius:12px; display:grid; place-items:center; background:var(--soft); color:var(--cobalt); font-weight:700; font-size:.95rem}
+.skill ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
+.skill li{font-size:.93rem; font-weight:500; padding:6px 14px; border-radius:999px; background:var(--bg); border:1px solid var(--line)}
+@media (max-width:640px){ .skills{grid-template-columns:1fr} }
+
+/* education */
+.edu{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px}
+.uni{background:var(--grad); color:#fff; border-radius:22px; padding:30px; display:flex; flex-direction:column; justify-content:space-between; gap:24px}
+.uni .icon{background:rgba(255,255,255,.2)}
+.uni h3{font-size:1.7rem; font-weight:800; letter-spacing:-.02em}
+.uni p{margin:6px 0 0; color:rgba(255,255,255,.88)}
+.certs{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:12px 28px}
+.cert{display:flex; gap:14px; align-items:center; padding:16px 0}
+.cert + .cert{border-top:1px solid var(--line)}
+.cert strong{display:block; font-weight:600; line-height:1.3}
+.cert span{color:var(--muted); font-size:.93rem}
+@media (max-width:720px){ .edu{grid-template-columns:1fr} }
+
+/* contact */
+.contact-box{background:#14163D; color:#EEF0FF; border-radius:32px; padding:clamp(36px,6vw,72px); position:relative; overflow:hidden; isolation:isolate}
+.contact-box::before{content:""; position:absolute; right:-120px; top:-120px; width:420px; height:420px; border-radius:50%; background:radial-gradient(closest-side, rgba(123,92,255,.6), transparent); z-index:-1}
+.contact-box::after{content:""; position:absolute; left:-100px; bottom:-140px; width:380px; height:380px; border-radius:50%; background:radial-gradient(closest-side, rgba(240,65,140,.45), transparent); z-index:-1}
+.contact-box h2{font-family:var(--display); font-weight:800; font-size:clamp(2.4rem,6vw,4.4rem); line-height:1; letter-spacing:-.035em; margin:0}
+.contact-box p{max-width:46ch; font-size:1.15rem; margin:16px 0 30px; color:#B9BEE6}
+.mail{display:inline-block; font-family:var(--display); font-weight:800; font-size:clamp(1.4rem,4.4vw,2.8rem); letter-spacing:-.02em; text-decoration:none; color:#fff; background:linear-gradient(100deg,#8F99FF,#FF79B4); -webkit-background-clip:text; background-clip:text; color:transparent; word-break:break-word; border-bottom:3px solid rgba(255,121,180,.6); padding-bottom:4px}
+.socials{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+.socials a{display:inline-flex; align-items:center; gap:8px; color:#fff; border:1.5px solid rgba(255,255,255,.28); padding:11px 20px; border-radius:999px; text-decoration:none; font-weight:600}
+.socials a:hover{border-color:#FF79B4}
+.socials svg{width:18px; height:18px; fill:currentColor}
+footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px)); color:var(--muted); font-size:.92rem}
+footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  h1 svg path{animation:none; stroke-dashoffset:0}
+  .dot{animation:none}
+  .btn,.proj,.build,.card{transition:none}
+}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <nav class="wrap" aria-label="Main">
+    <a class="mark" href="#top" aria-label="Dua Zaineb, back to top">DZ</a>
+    <ul>
+      <li class="hide-sm"><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li class="hide-sm"><a href="#skills">Skills</a></li>
+      <li><a class="nav-cta" href="#contact">Contact</a></li>
+      <li><button class="theme" id="theme" type="button" aria-label="Switch color theme">☾</button></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <span class="blob a" aria-hidden="true"></span><span class="blob b" aria-hidden="true"></span>
+    <div class="wrap hero-in">
+      <div>
+        <span class="status"><span class="dot" aria-hidden="true"></span>Software Developer at Meraki Matrix</span>
+        <h1><span class="first">Dua</span><span class="last">Zaineb<svg viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 38 C 120 12, 260 10, 360 26 S 540 48, 592 18"/></svg></span></h1>
+        <p class="lede">I build <strong>full-stack web apps</strong> and <strong>AI-powered products</strong> with Next.js, React and Node.js, from SaaS platforms to chatbots.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See my work</a>
+          <a class="btn" href="https://github.com/duaabrar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/dua-abrar7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <aside class="profile" aria-label="Quick facts">
+        <div class="avatar" aria-hidden="true">DZ</div>
+        <h2>Dua Zaineb</h2>
+        <div class="role">Software Developer</div>
+        <ul class="facts">
+          <li><i>💼</i>Meraki Matrix (Pvt.) Ltd.</li>
+          <li><i>🎓</i>BS Computer Science, Punjab University</li>
+          <li><i>🤖</i>Focus: AI products &amp; SaaS</li>
+          <li><i>📍</i>Lahore, Pakistan</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="title">Experience</h2><p>From healthcare platforms to AI SaaS products.</p></div>
+      <ol class="timeline">
+        <li class="job now">
+          <div class="when">Oct 2026 – Present</div>
+          <div class="pin" aria-hidden="true"></div>
+          <div class="card">
+            <h3>Software Developer <span class="badge">Current</span></h3>
+            <div class="co">Meraki Matrix (Private) Limited, Lahore</div>
+            <ul class="pts">
+              <li>Develop and maintain full-stack web applications with Next.js, React, TypeScript and Node.js.</li>
+              <li>Build responsive, reusable UI components and integrate REST APIs and backend services.</li>
+              <li>Work with designers and the product team to ship new features, fix bugs and improve app performance.</li>
+            </ul>
+            <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Node.js</li><li>REST APIs</li></ul>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">Jan 2026 – Jun 2026</div>
+          <div class="pin" aria-hidden="true"></div>
+          <div class="card">
+            <h3>Associate Software Engineer</h3>
+            <div class="co">MeissaSoft, Lahore</div>
+            <ul class="pts">
+              <li>Led development of 3+ web applications, including AI chatbot platforms and full SaaS products.</li>
+              <li>Built full-stack solutions with Next.js, React, Node.js and Express.js.</li>
+              <li>Designed and deployed serverless architectures with WebSockets and database optimization for high-performance apps.</li>
+            </ul>
+            <ul class="chips"><li>Next.js</li><li>Node.js</li><li>WebSockets</li><li>Serverless</li></ul>
+          </div>
+        </li>
+        <li class="job">
+          <div class="when">Jul 2025 – Sep 2025</div>
+          <div class="pin" aria-hidden="true"></div>
+          <div class="card">
+            <h3>Software Engineer Intern</h3>
+            <div class="co">Texagon, Lahore</div>
+            <ul class="pts">
+              <li>Developed a centralized healthcare platform that automated doctor onboarding, credential verification and patient scheduling.</li>
+              <li>Engineered a smart appointment dispatch workflow with secure role-based access, cutting scheduling conflicts.</li>
+            </ul>
+            <ul class="chips"><li>Healthcare</li><li>Role-based access</li><li>Scheduling</li></ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projects" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="title">Projects</h2><p>AI products and full-stack apps I’ve built.</p></div>
+      <div class="ai-grid">
+        <article class="proj lead">
+          <div class="icon" aria-hidden="true">🚀</div>
+          <span class="kind">AI marketing platform</span>
+          <h3>Omni-Stop</h3>
+          <p>An in-house platform that generates images, videos and marketing funnels with AI. I connected the frontend to a Python AI backend with RTK Query to handle the complex data flow.</p>
+          <span class="result">⚡ Campaign creation cut from days to hours</span>
+        </article>
+        <article class="proj">
+          <div class="icon" aria-hidden="true">✈️</div>
+          <span class="kind">AI travel app</span>
+          <h3>Smart AI Travel Planner</h3>
+          <p>Builds a personalized day-by-day itinerary from your budget, destination and preferences, with a dynamic questionnaire and a clean itinerary dashboard.</p>
+          <ul class="chips"><li>Next.js</li><li>OpenAI</li><li>Gemini</li></ul>
+        </article>
+        <article class="proj">
+          <div class="icon p" aria-hidden="true">📝</div>
+          <span class="kind">Career SaaS</span>
+          <h3>Scribe AI</h3>
+          <p>Writes cover letters and optimizes resumes in real time based on a job description.</p>
+          <ul class="chips"><li>React</li><li>AI components</li><li>SaaS</li></ul>
+        </article>
+        <article class="proj">
+          <div class="icon p" aria-hidden="true">🐞</div>
+          <span class="kind">Developer tool</span>
+          <h3>CodeCompanion</h3>
+          <p>Paste a code snippet and the AI finds syntax errors, explains the logic and suggests a cleaner version.</p>
+          <ul class="chips"><li>AI code analysis</li><li>Web app</li></ul>
+        </article>
+        <article class="proj">
+          <div class="icon" aria-hidden="true">🩺</div>
+          <span class="kind">Final-year project</span>
+          <h3>HealSphere</h3>
+          <p>A Flutter healthcare app with doctor booking, medicine orders, lab tests, an AI health chatbot and an admin dashboard.</p>
+          <ul class="chips"><li>Flutter</li><li>Firebase</li><li>OpenAI</li></ul>
+          <div class="links"><a class="ghost" href="https://github.com/duaabrar/healsphere-app" target="_blank" rel="noopener">View code</a></div>
+        </article>
+      </div>
+
+      <h3 class="sub">🎨 Figma to code</h3>
+      <div class="builds">
+        <article class="build">
+          <div><h3>Quantum Finance Landing Page</h3><p>A Figma design rebuilt as a fully responsive React and Tailwind CSS landing page, with hero, services, FAQ and contact sections.</p></div>
+          <div class="links"><a href="https://quantum-assets-fawn.vercel.app" target="_blank" rel="noopener">Live demo</a><a class="ghost" href="https://github.com/duaabrar/quantum-finance-landing" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="build">
+          <div><h3>Taverna Restaurant Website</h3><p>My first Figma-to-code project: a restaurant landing page with a menu, stats counters and a photo gallery, built in HTML, CSS and JavaScript.</p></div>
+          <div class="links"><a class="ghost" href="https://github.com/duaabrar/figma-landing-page-html" target="_blank" rel="noopener">Code</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="title">Skills</h2><p>The tools I use to design, build and ship.</p></div>
+      <div class="skills">
+        <div class="skill"><h3><i>&lt;/&gt;</i>Frontend</h3><ul><li>React</li><li>Next.js</li><li>Redux Toolkit</li><li>Zustand</li><li>Tailwind CSS</li><li>Shadcn UI</li><li>Material UI</li><li>Chakra UI</li><li>Bootstrap</li><li>HTML5 &amp; CSS3</li></ul></div>
+        <div class="skill"><h3><i>⚙</i>Backend &amp; tools</h3><ul><li>Node.js</li><li>Express</li><li>Nest.js</li><li>Prisma</li><li>Socket.IO</li><li>OpenAI / Gemini APIs</li><li>Flutter</li></ul></div>
+        <div class="skill"><h3><i>{ }</i>Languages</h3><ul><li>JavaScript</li><li>TypeScript</li><li>C++</li><li>Dart</li></ul></div>
+        <div class="skill"><h3><i>◈</i>Databases</h3><ul><li>PostgreSQL</li><li>MongoDB</li><li>Supabase</li><li>Firebase / Firestore</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="title">Education</h2></div>
+      <div class="edu">
+        <div class="uni">
+          <div class="icon" aria-hidden="true">🎓</div>
+          <div><h3>BS Computer Science</h3><p>University of the Punjab, Lahore</p><p>Dec 2021 – Sep 2025</p></div>
+        </div>
+        <div class="certs">
+          <div class="cert"><div class="icon" aria-hidden="true">📜</div><div><strong>Web Development with HTML, CSS &amp; JavaScript</strong><span>IBM (Coursera)</span></div></div>
+          <div class="cert"><div class="icon p" aria-hidden="true">🏅</div><div><strong>Full Stack Web Development</strong><span>NAVTTC</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact-box">
+        <h2>Let’s work together</h2>
+        <p>Open to new roles, freelance projects and collaborations. Email is the fastest way to reach me.</p>
+        <a class="mail" href="mailto:duaabrar7@gmail.com">duaabrar7@gmail.com</a>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/dua-abrar7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+          <a href="https://github.com/duaabrar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 Dua Zaineb</span><span>Software Developer, Lahore</span></div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme'), hdr=document.getElementById('hdr');
+  try{ var saved=localStorage.getItem('dz-theme'); if(saved) root.setAttribute('data-theme',saved); }catch(e){}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{ localStorage.setItem('dz-theme',next); }catch(e){}
+  });
+  addEventListener('scroll',function(){ hdr.classList.toggle('scrolled', scrollY>8); },{passive:true});
+})();
+</script>
+</body>
+</html>
